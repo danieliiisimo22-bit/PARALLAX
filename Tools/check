@@ -1,0 +1,24 @@
+#!/bin/zsh
+set -euo pipefail
+cd "${0:A:h:h}"
+derived="${PLX_DERIVED_DATA:-$PWD/Builds/DerivedData}"
+case "${1:-}" in
+  test) swift test ;;
+  mac|ios)
+    common=(-workspace PARALLAX.xcworkspace -configuration Debug -derivedDataPath "$derived")
+    if [[ "$1" == mac ]]; then
+      xcodebuild "${common[@]}" -scheme ParallaxStudio -destination 'platform=macOS,arch=arm64' CODE_SIGN_IDENTITY=- build
+    else
+      xcodebuild "${common[@]}" -scheme ParallaxCapture -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
+    fi ;;
+  smoke)
+    mkdir -p Builds
+    xcrun swiftc Apps/Studio/CineRenderer.swift Tools/Room360/Smoke/main.swift -o Builds/cine-smoke
+    if [[ -n "${2:-}" ]]; then
+      Builds/cine-smoke "$2"
+    else
+      [[ -f Builds/Demo.ply ]] || python3 Tools/Room360/demo.py Builds/Demo.ply
+      Builds/cine-smoke Builds/Demo.ply
+    fi ;;
+  *) print -u2 'Usage: Tools/check mac|ios|test|smoke [cloud.ply]'; exit 2 ;;
+esac

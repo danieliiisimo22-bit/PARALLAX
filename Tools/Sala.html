@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PARALLAX · Sala</title>
+<style>
+*{box-sizing:border-box}body{background:#101214;color:#f5f3ee;font:16px/1.45 system-ui;margin:0 auto;padding:28px 4vw;max-width:1320px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{font:600 13px ui-monospace,monospace;letter-spacing:2px;color:#ff9759;border-bottom:1px solid #343638;padding-bottom:16px}
+h1{font-size:clamp(26px,4vw,44px);letter-spacing:-.04em;line-height:1.1;margin:30px 0 12px}p{color:#b8bec1;max-width:82ch}nav{justify-content:flex-start;margin:22px 0 14px}
+button,a{font:inherit;color:inherit;border:1px solid #404449;background:#1b1e21;padding:8px 15px;border-radius:20px;text-decoration:none;cursor:pointer}
+button[aria-pressed=true],button:hover,a:hover{color:#131516;background:#ff995d;border-color:#ff995d}
+figure{margin:0;position:relative;background:black;aspect-ratio:16/9;overflow:hidden;border-radius:10px}img,video{width:100%;height:100%;position:absolute;inset:0}#right{clip-path:inset(0 0 0 50%)}#line{position:absolute;left:50%;height:100%;width:2px;background:#eee9}#line:after{content:'↔';font-size:22px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#161719;background:#ff995d;border-radius:50%;padding:0 6px}
+input{margin:0;position:absolute;inset:0;height:100%;width:100%;opacity:0;cursor:ew-resize}figure:focus-within{outline:2px solid #ff995d}.row{font-size:14px;color:#7ce6eb;margin-top:10px}footer{border-top:1px solid #343638;margin-top:24px;padding-top:12px;font-size:14px}
+</style>
+<header><span>PARALLAX &nbsp; / &nbsp; SALA</span><span>RGB + LiDAR</span></header>
+<h1>Comparador de profundidad</h1>
+<p>Arrastra el separador para comparar las dos exportaciones.</p>
+<nav id="tabs"></nav>
+<figure><img id="left" src="Original.png" alt="Escala métrica"><img id="right" src="Capas.png" alt="Fondo acercado"><div id="line"></div><input id="slider" type="range" min="0" max="100" value="50" aria-label="Comparar escala original y ajustada"><video id="movie" src="Recorrido.mov" controls playsinline preload="metadata" hidden></video></figure>
+<div class="row"><span id="a"></span><span id="b"></span></div>
+<p id="note"></p>
+<footer>
+<a href="Recorrido.mov">Abrir vídeo</a> <a href="Scene.ply">Nube en metros · PLY</a></footer>
+<script>
+const el=id=>document.getElementById(id)
+const views=[
+['Comparar','Original','Capas','Escala original','Escala ajustada','Compara las distancias relativas.'],
+['Barrido','Capas','Barrido','Sin barrido','Barrido activo','Iluminación por posición.'],
+['Recorrido','','','Cámara virtual','','Reproducción local.'],
+['Planta','Planta','','Vista superior','','Proyección en planta.'],
+['Entre puntos','Paso','','Cámara virtual','','Vista interior.']]
+const slider=el('slider')
+slider.oninput=()=>{el('line').style.left=slider.value+'%';el('right').style.clipPath='inset(0 0 0 '+slider.value+'%)'}
+views.forEach(([title,x,y,a,b,note],i)=>{
+const tab=document.createElement('button');tab.textContent=title;el('tabs').append(tab)
+tab.onclick=()=>{for(const t of el('tabs').children)t.setAttribute('aria-pressed',t===tab)
+el('movie').pause();el('movie').hidden=!!x;el('left').hidden=!x;if(x)el('left').src=x+'.png'
+for(const id of ['right','line','slider'])el(id).hidden=!y
+if(y){el('right').src=y+'.png';slider.value=50;slider.oninput()}
+el('a').textContent=a;el('b').textContent=b;el('note').textContent=note}
+if(!i)tab.click()})
+</script></html>

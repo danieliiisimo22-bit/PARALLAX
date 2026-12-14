@@ -1,0 +1,9 @@
+#!/bin/zsh
+sw_vers
+sysctl hw.model hw.memsize machdep.cpu.brand_string
+memory_pressure -Q
+system_profiler SPDisplaysDataType
+xcodebuild -version
+xcodebuild -showsdks
+swift --version
+networksetup -listallhardwareports | grep 'Hardware Port'

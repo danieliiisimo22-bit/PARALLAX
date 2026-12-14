@@ -1,0 +1,31 @@
+// !$*UTF8*$!
+{archiveVersion = 1; objectVersion = 77; objects = {
+000000000000000000000001 = {isa = XCLocalSwiftPackageReference; relativePath = "."; };
+000000000000000000000002 = {isa = PBXFileSystemSynchronizedRootGroup; path = Apps/Studio; sourceTree = "<group>"; };
+000000000000000000000003 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = ParallaxStudio.app; sourceTree = BUILT_PRODUCTS_DIR; };
+000000000000000000000004 = {isa = XCSwiftPackageProductDependency; package = 000000000000000000000001; productName = Parallax; };
+000000000000000000000005 = {isa = PBXBuildFile; productRef = 000000000000000000000004; };
+000000000000000000000006 = {isa = PBXSourcesBuildPhase; files = (); };
+000000000000000000000007 = {isa = PBXFrameworksBuildPhase; files = (000000000000000000000005); };
+000000000000000000000008 = {isa = PBXResourcesBuildPhase; files = (); };
+000000000000000000000009 = {isa = XCBuildConfiguration; name = Debug; buildSettings = { SWIFT_OPTIMIZATION_LEVEL = "-Onone"; ALWAYS_SEARCH_USER_PATHS = NO; SDKROOT = macosx; INFOPLIST_FILE = Apps/Studio.plist; PRODUCT_NAME = ParallaxStudio; PRODUCT_BUNDLE_IDENTIFIER = local.parallax.Studio; SWIFT_VERSION = 5.0; MACOSX_DEPLOYMENT_TARGET = 14.0; IPHONEOS_DEPLOYMENT_TARGET = 17.0; TARGETED_DEVICE_FAMILY = 1; CODE_SIGN_STYLE = Automatic; }; };
+00000000000000000000000A = {isa = XCBuildConfiguration; name = Release; buildSettings = { SWIFT_OPTIMIZATION_LEVEL = "-O"; ALWAYS_SEARCH_USER_PATHS = NO; SDKROOT = macosx; INFOPLIST_FILE = Apps/Studio.plist; PRODUCT_NAME = ParallaxStudio; PRODUCT_BUNDLE_IDENTIFIER = local.parallax.Studio; SWIFT_VERSION = 5.0; MACOSX_DEPLOYMENT_TARGET = 14.0; IPHONEOS_DEPLOYMENT_TARGET = 17.0; TARGETED_DEVICE_FAMILY = 1; CODE_SIGN_STYLE = Automatic; }; };
+00000000000000000000000B = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000009,00000000000000000000000A); defaultConfigurationName = Release; };
+00000000000000000000000C = {isa = PBXNativeTarget; name = ParallaxStudio; productType = "com.apple.product-type.application"; productReference = 000000000000000000000003; fileSystemSynchronizedGroups = (000000000000000000000002); buildConfigurationList = 00000000000000000000000B; buildPhases = (000000000000000000000006,000000000000000000000007,000000000000000000000008); packageProductDependencies = (000000000000000000000004); };
+00000000000000000000000D = {isa = PBXFileSystemSynchronizedRootGroup; path = Apps/Capture; sourceTree = "<group>"; };
+00000000000000000000000E = {isa = PBXFileReference; explicitFileType = wrapper.application; path = ParallaxCapture.app; sourceTree = BUILT_PRODUCTS_DIR; };
+00000000000000000000000F = {isa = XCSwiftPackageProductDependency; package = 000000000000000000000001; productName = Parallax; };
+000000000000000000000010 = {isa = PBXBuildFile; productRef = 00000000000000000000000F; };
+000000000000000000000011 = {isa = PBXSourcesBuildPhase; files = (); };
+000000000000000000000012 = {isa = PBXFrameworksBuildPhase; files = (000000000000000000000010); };
+000000000000000000000013 = {isa = PBXResourcesBuildPhase; files = (); };
+000000000000000000000014 = {isa = XCBuildConfiguration; name = Debug; buildSettings = { SWIFT_OPTIMIZATION_LEVEL = "-Onone"; ALWAYS_SEARCH_USER_PATHS = NO; SDKROOT = iphoneos; INFOPLIST_FILE = Apps/Capture.plist; PRODUCT_NAME = ParallaxCapture; PRODUCT_BUNDLE_IDENTIFIER = local.parallax.Capture; SWIFT_VERSION = 5.0; MACOSX_DEPLOYMENT_TARGET = 14.0; IPHONEOS_DEPLOYMENT_TARGET = 17.0; TARGETED_DEVICE_FAMILY = 1; CODE_SIGN_STYLE = Automatic; }; };
+000000000000000000000015 = {isa = XCBuildConfiguration; name = Release; buildSettings = { SWIFT_OPTIMIZATION_LEVEL = "-O"; ALWAYS_SEARCH_USER_PATHS = NO; SDKROOT = iphoneos; INFOPLIST_FILE = Apps/Capture.plist; PRODUCT_NAME = ParallaxCapture; PRODUCT_BUNDLE_IDENTIFIER = local.parallax.Capture; SWIFT_VERSION = 5.0; MACOSX_DEPLOYMENT_TARGET = 14.0; IPHONEOS_DEPLOYMENT_TARGET = 17.0; TARGETED_DEVICE_FAMILY = 1; CODE_SIGN_STYLE = Automatic; }; };
+000000000000000000000016 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000014,000000000000000000000015); defaultConfigurationName = Release; };
+000000000000000000000017 = {isa = PBXNativeTarget; name = ParallaxCapture; productType = "com.apple.product-type.application"; productReference = 00000000000000000000000E; fileSystemSynchronizedGroups = (00000000000000000000000D); buildConfigurationList = 000000000000000000000016; buildPhases = (000000000000000000000011,000000000000000000000012,000000000000000000000013); packageProductDependencies = (00000000000000000000000F); };
+000000000000000000000018 = {isa = PBXGroup; children = (000000000000000000000002,00000000000000000000000D,000000000000000000000003,00000000000000000000000E); sourceTree = "<group>"; };
+000000000000000000000019 = {isa = XCBuildConfiguration; name = Debug; buildSettings = { SWIFT_OPTIMIZATION_LEVEL = "-Onone";  }; };
+00000000000000000000001A = {isa = XCBuildConfiguration; name = Release; buildSettings = { SWIFT_OPTIMIZATION_LEVEL = "-O";  }; };
+00000000000000000000001B = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000019,00000000000000000000001A); defaultConfigurationName = Release; };
+00000000000000000000001C = {isa = PBXProject; mainGroup = 000000000000000000000018; buildConfigurationList = 00000000000000000000001B; targets = (00000000000000000000000C,000000000000000000000017); packageReferences = (000000000000000000000001); developmentRegion = en; preferredProjectObjectVersion = 77; };
+}; rootObject = 00000000000000000000001C;}
